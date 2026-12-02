@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<knowl mode="exercise" xmlns="https://spatext.clontz.org" version="0.2">
+    <content>
+        <p>An angle <m>\theta</m> is in standard position. The terminal side passes through the point <m>({{x_coord}}, {{y_coord}})</m>.</p>
+        <p>(a) Draw the angle in standard position.</p>
+        <p>(b) Find the exact values of the following trigonometric functions.</p>
+        <p><me>{{expr1}}</me></p>
+        <p><me>{{expr2}}</me></p>
+    </content>
+    <outtro>
+        {{{solution_steps}}}
+    </outtro>
+</knowl>

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<knowl mode="exercise" xmlns="https://spatext.clontz.org" version="0.2">
+    <content>
+        <p>Given the vectors below, perform the indicated operations. Round magnitudes and angles to the nearest tenth.</p>
+        <p>Let <m>\mathbf{u} = {{u_tex}}</m> and <m>\mathbf{v} = {{v_tex}}</m>.</p>
+        <p>(a) Find <m>2\mathbf{u} + \mathbf{v}</m>.</p>
+        <p>(b) Find the magnitude of <m>2\mathbf{u} + \mathbf{v}</m>.</p>
+        <p>(c) Find the direction angle of <m>2\mathbf{u} + \mathbf{v}</m>.</p>
+        <p>(d) Find the angle between <m>\mathbf{u}</m> and <m>\mathbf{v}</m>.</p>
+    </content>
+    <outtro>
+        {{{solution_steps}}}
+    </outtro>
+</knowl>
