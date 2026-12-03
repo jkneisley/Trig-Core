@@ -46,6 +46,22 @@ If the viewer looks blank:
 
 If you open forwarded port 8000 before starting the server, Codespaces will return HTTP 502.
 
+## Creating Generators for CheckIt Assessments
+
+When creating new `generator.sage` and `template.xml` files for CheckIt outcomes, refer to the **CheckIt Generator Guidelines**:
+
+📖 **[CheckIt Generator & Template Guidelines](https://github.com/settings/copilot/memory)** (User Memory)
+
+This comprehensive guide covers:
+- LaTeX formatting for stacked fractions and square roots
+- Handling fractional π values (e.g., 7π/6)
+- Rationalizing denominators
+- Parsing Sage output and converting to proper LaTeX
+- Template structure with proper `<m>` tags
+- Complete checklist and common mistakes
+
+**Use this reference for any CheckIt bank you create**, whether in this project or another repository.
+
 ## About CheckIt
 
 Learn more at <https://github.com/StevenClontz/checkit>
