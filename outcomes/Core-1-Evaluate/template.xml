@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<knowl mode="exercise" xmlns="https://spatext.clontz.org" version="0.2">
+    <content>
+        <p>Evaluate each of the following expressions.</p>
+        <ol>
+            <!-- {{#problems}} -->
+            <li><m>{{problem}}</m></li>
+            <!-- {{/problems}} -->
+        </ol>
+    </content>
+    <outtro>
+        <ol>
+            <!-- {{#problems}} -->
+            <li>
+                <!-- {{#isTextAnswer}} -->
+                <p>{{answer}}</p>
+                <!-- {{/isTextAnswer}} -->
+                <!-- {{^isTextAnswer}} -->
+                <p><m mode="display">{{answer}}</m></p>
+                <!-- {{/isTextAnswer}} -->
+            </li>
+            <!-- {{/problems}} -->
+        </ol>
+    </outtro>
+</knowl>
