@@ -2,13 +2,9 @@
 <knowl mode="exercise" xmlns="https://spatext.clontz.org" version="0.2">
     <content>
         <p>Evaluate each of the following expressions.</p>
-        <ol>
-            {{{problem_list}}}
-        </ol>
+        {{{problem_content}}}
     </content>
     <outtro>
-        <ol>
-            {{{answer_list}}}
-        </ol>
+        {{{answer_content}}}
     </outtro>
 </knowl>
