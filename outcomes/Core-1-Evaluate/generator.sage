@@ -110,7 +110,24 @@ class Generator(BaseGenerator):
         # Shuffle to mix degrees and radians
         random.shuffle(problems_list)
         
-        # Return with array structure for CheckIt
-        return {"problems": problems_list}
+        # Build HTML lists for template
+        problem_items = []
+        answer_items = []
+        
+        for prob in problems_list:
+            problem_items.append(f"            <li><m>{prob['problem']}</m></li>")
+            
+            if prob['isTextAnswer']:
+                answer_items.append(f"            <li><p>{prob['answer']}</p></li>")
+            else:
+                answer_items.append(f"            <li><m mode=\"display\">{prob['answer']}</m></li>")
+        
+        problem_list = "\n".join(problem_items)
+        answer_list = "\n".join(answer_items)
+        
+        return {
+            "problem_list": problem_list,
+            "answer_list": answer_list
+        }
 
 
