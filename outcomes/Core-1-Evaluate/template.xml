@@ -3,23 +3,18 @@
     <content>
         <p>Evaluate each of the following expressions.</p>
         <ol>
-            <!-- {{#problems}} -->
+            {{#problems}}
             <li><m>{{problem}}</m></li>
-            <!-- {{/problems}} -->
+            {{/problems}}
         </ol>
     </content>
     <outtro>
         <ol>
-            <!-- {{#problems}} -->
+            {{#problems}}
             <li>
-                <!-- {{#isTextAnswer}} -->
-                <p>{{answer}}</p>
-                <!-- {{/isTextAnswer}} -->
-                <!-- {{^isTextAnswer}} -->
-                <p><m mode="display">{{answer}}</m></p>
-                <!-- {{/isTextAnswer}} -->
+                <m mode="display">{{answer}}</m>
             </li>
-            <!-- {{/problems}} -->
+            {{/problems}}
         </ol>
     </outtro>
 </knowl>
