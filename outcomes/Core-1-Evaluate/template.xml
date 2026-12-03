@@ -12,7 +12,7 @@
         <ol>
             {{#problems}}
             <li>
-                <m mode="display">{{answer}}</m>
+                {{#isTextAnswer}}<p>{{answer}}</p>{{/isTextAnswer}}{{^isTextAnswer}}<m mode="display">{{answer}}</m>{{/isTextAnswer}}
             </li>
             {{/problems}}
         </ol>

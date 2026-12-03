@@ -5,7 +5,7 @@ class Generator(BaseGenerator):
         # Key angles on the unit circle in terms of pi
         # Store as (numerator, denominator) for formatting
         radian_angle_fractions = [
-            (0, 1), (1, 6), (1, 4), (1, 3), (1, 2), 
+            (1, 6), (1, 4), (1, 3), (1, 2), 
             (2, 3), (3, 4), (5, 6), (1, 1), 
             (7, 6), (5, 4), (4, 3), (3, 2), (5, 3), (7, 4), (11, 6)
         ]
@@ -101,17 +101,16 @@ class Generator(BaseGenerator):
             }
         
         # Generate 3 degree problems and 3 radian problems
-        problems = []
+        problems_list = []
         for _ in range(3):
-            problems.append(generate_problem(use_degrees=True))
+            problems_list.append(generate_problem(use_degrees=True))
         for _ in range(3):
-            problems.append(generate_problem(use_degrees=False))
+            problems_list.append(generate_problem(use_degrees=False))
         
         # Shuffle to mix degrees and radians
-        random.shuffle(problems)
+        random.shuffle(problems_list)
         
-        return {
-            "problems": problems,
-        }
+        # Return with array structure for CheckIt
+        return {"problems": problems_list}
 
 
