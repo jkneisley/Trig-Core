@@ -110,7 +110,7 @@ class Generator(BaseGenerator):
         # Shuffle to mix degrees and radians
         random.shuffle(problems_list)
         
-        # Build complete HTML content with ol tags
+        # Build HTML lists for template
         problem_items = []
         answer_items = []
         
@@ -122,12 +122,12 @@ class Generator(BaseGenerator):
             else:
                 answer_items.append(f"            <li><m mode=\"display\">{prob['answer']}</m></li>")
         
-        problem_content = "<ol>\n" + "\n".join(problem_items) + "\n        </ol>"
-        answer_content = "<ol>\n" + "\n".join(answer_items) + "\n        </ol>"
+        problem_list = "\n".join(problem_items)
+        answer_list = "\n".join(answer_items)
         
         return {
-            "problem_content": problem_content,
-            "answer_content": answer_content
+            "problem_list": problem_list,
+            "answer_list": answer_list
         }
 
 
