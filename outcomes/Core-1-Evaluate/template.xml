@@ -1,14 +1,13 @@
-<?xml version='1.0' encoding='UTF-8'?>
 <knowl mode="exercise" xmlns="https://spatext.clontz.org" version="0.2">
+    <title>Core-1-Evaluate</title>
     <content>
-        <p>Evaluate each of the following expressions.</p>
-        <ol>
-            {{{problem_list}}}
-        </ol>
+        <p>Evaluate each of the following trigonometric expressions exactly without a calculator.</p>
+        <p><m>(a)\quad {{expr_a}}</m></p>
+        <p><m>(b)\quad {{expr_b}}</m></p>
+        <p><m>(c)\quad {{expr_c}}</m></p>
+        <p><m>(d)\quad {{expr_d}}</m></p>
+        <p><m>(e)\quad {{expr_e}}</m></p>
+        <p><m>(f)\quad {{expr_f}}</m></p>
     </content>
-    <outtro>
-        <ol>
-            {{{answer_list}}}
-        </ol>
-    </outtro>
+    {{{outtro}}}
 </knowl>

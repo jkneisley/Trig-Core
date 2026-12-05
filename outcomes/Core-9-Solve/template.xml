@@ -1,0 +1,13 @@
+<knowl mode="exercise" xmlns="https://spatext.clontz.org" version="0.2">
+    <title>Solve Basic Trig Equations</title>
+    <content>
+        <p>Find all exact values of <m>\theta</m> for each equation. Give your answers in degrees on <m>0^\circ \le \theta &lt; 360^\circ</m> for parts (a)–(c), and in radians on <m>0 \le \theta &lt; 2\pi</m> for parts (d)–(f).</p>
+        <p><m>(a)\quad {{eq_a}}</m></p>
+        <p><m>(b)\quad {{eq_b}}</m></p>
+        <p><m>(c)\quad {{eq_c}}</m></p>
+        <p><m>(d)\quad {{eq_d}}</m></p>
+        <p><m>(e)\quad {{eq_e}}</m></p>
+        <p><m>(f)\quad {{eq_f}}</m></p>
+    </content>
+    {{{outtro}}}
+</knowl>

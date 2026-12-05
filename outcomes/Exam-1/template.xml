@@ -1,0 +1,7 @@
+<knowl mode="exercise" xmlns="https://spatext.clontz.org" version="0.2">
+    <title>Exam-1</title>
+    <content>
+        {{{question_body}}}
+    </content>
+    {{{outtro}}}
+</knowl>

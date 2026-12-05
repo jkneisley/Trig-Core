@@ -1,133 +1,171 @@
+from sage.all import *
+import random
+
+
 class Generator(BaseGenerator):
     def data(self):
-        import random
-        
-        # Key angles on the unit circle in terms of pi
-        # Store as (numerator, denominator) for formatting
-        radian_angle_fractions = [
-            (1, 6), (1, 4), (1, 3), (1, 2), 
-            (2, 3), (3, 4), (5, 6), (1, 1), 
-            (7, 6), (5, 4), (4, 3), (3, 2), (5, 3), (7, 4), (11, 6)
+        trig_funcs = ["sin", "cos", "tan", "cot", "sec", "csc"]
+
+        deg_angles = [
+            0, 30, 45, 60, 90, 120, 135, 150,
+            180, 210, 225, 240, 270, 300, 315, 330
         ]
-        
-        degree_angles = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330]
-        
-        trig_functions = [sin, cos, tan, cot, sec, csc]
-        trig_names = ["sin", "cos", "tan", "cot", "sec", "csc"]
-        
-        # Helper function to generate a single problem
-        def generate_problem(use_degrees):
-            # Pick random trig function
-            func_index = random.randint(0, 5)
-            trig_func = trig_functions[func_index]
-            trig_name = trig_names[func_index]
-            
-            if use_degrees:
-                angle_deg = random.choice(degree_angles)
-                angle_rad = angle_deg * pi / 180
-                # Format: \sin(300^{\circ})
-                problem_str = trig_name + "(" + str(angle_deg) + "^{\\circ})"
-                problem_str = problem_str.replace(trig_name, "\u005c" + trig_name, 1)
-            else:
-                # Use fraction format for radians
-                num, denom = random.choice(radian_angle_fractions)
-                angle_rad = num * pi / denom
-                # Format: \sin(\frac{3\pi}{4})
-                if num == 0:
-                    angle_str = "0"
-                elif num == 1 and denom == 1:
-                    angle_str = "\\pi"
-                elif denom == 1:
-                    angle_str = str(num) + "\\pi"
-                elif num == 1:
-                    angle_str = "\\frac{\\pi}{" + str(denom) + "}"
-                else:
-                    angle_str = "\\frac{" + str(num) + "\\pi}{" + str(denom) + "}"
-                
-                problem_str = trig_name + "(" + angle_str + ")"
-                problem_str = problem_str.replace(trig_name, "\u005c" + trig_name, 1)
-            
-            # Compute the answer
-            answer = trig_func(angle_rad)
-            answer_str = str(answer)
-            
-            # Check if answer is Infinity or NaN (undefined)
-            is_text_answer = False
-            if "Infinity" in answer_str or "NaN" in answer_str:
-                answer_str = "undefined"
-                is_text_answer = True
-            else:
-                # Simplify the answer
-                answer_simplified = simplify(answer)
-                answer_str = str(answer_simplified)
-                
-                # Convert to LaTeX format with proper fractions and sqrt
-                # Handle expressions like: a/b*sqrt(c), sqrt(c)/d, a/b, etc.
-                if "*sqrt" in answer_str and "/" in answer_str:
-                    # Pattern: a/b*sqrt(c) -> \frac{a\sqrt{c}}{b} or just \frac{\sqrt{c}}{b} if a=1
-                    parts = answer_str.split("*")
-                    if len(parts) == 2 and "/" in parts[0] and "sqrt" in parts[1]:
-                        frac_part = parts[0]  # "a/b" or "-a/b"
-                        sqrt_part = parts[1]  # "sqrt(c)"
-                        # Extract the numerator and denominator
-                        if "/" in frac_part:
-                            frac_parts = frac_part.split("/")
-                            if len(frac_parts) == 2:
-                                numerator = frac_parts[0]  # a or -a
-                                denominator = frac_parts[1]  # b
-                                # Convert sqrt(c) to \sqrt{c}
-                                sqrt_latex = sqrt_part.replace("sqrt(", "\\sqrt{").replace(")", "}")
-                                # If numerator is 1 or -1, omit it; otherwise include it
-                                if numerator in ("1", "-1"):
-                                    if numerator == "-1":
-                                        answer_str = "-\\frac{" + sqrt_latex + "}{" + denominator + "}"
-                                    else:
-                                        answer_str = "\\frac{" + sqrt_latex + "}{" + denominator + "}"
-                                else:
-                                    answer_str = "\\frac{" + numerator + sqrt_latex + "}{" + denominator + "}"
-                elif "/" in answer_str and not "sqrt" in answer_str:
-                    # Pattern: a/b -> \frac{a}{b}
-                    frac_parts = answer_str.split("/")
-                    if len(frac_parts) == 2:
-                        answer_str = "\\frac{" + frac_parts[0] + "}{" + frac_parts[1] + "}"
-                elif "sqrt" in answer_str:
-                    # Pattern: sqrt(c) or -sqrt(c) -> wrap in proper LaTeX
-                    answer_str = answer_str.replace("sqrt(", "\\sqrt{").replace(")", "}")
-            
-            return {
-                "problem": problem_str,
-                "answer": answer_str,
-                "isTextAnswer": is_text_answer,
-            }
-        
-        # Generate 3 degree problems and 3 radian problems
-        problems_list = []
-        for _ in range(3):
-            problems_list.append(generate_problem(use_degrees=True))
-        for _ in range(3):
-            problems_list.append(generate_problem(use_degrees=False))
-        
-        # Shuffle to mix degrees and radians
-        random.shuffle(problems_list)
-        
-        # Build HTML lists for template
-        problem_items = []
-        answer_items = []
-        
-        for prob in problems_list:
-            problem_items.append(f"            <li><m>{prob['problem']}</m></li>")
-            
-            if prob['isTextAnswer']:
-                answer_items.append(f"            <li><p>{prob['answer']}</p></li>")
-            else:
-                answer_items.append(f"            <li><m mode=\"display\">{prob['answer']}</m></li>")
-        
-        problem_list = "\n".join(problem_items)
-        answer_list = "\n".join(answer_items)
-        
-        return {
-            "problem_list": problem_list,
-            "answer_list": answer_list
-        }
 
+        rad_key_angles = [
+            (0, "0"),
+            (pi / 6, r"\frac{\pi}{6}"),
+            (pi / 4, r"\frac{\pi}{4}"),
+            (pi / 3, r"\frac{\pi}{3}"),
+            (pi / 2, r"\frac{\pi}{2}"),
+            (2 * pi / 3, r"\frac{2\pi}{3}"),
+            (3 * pi / 4, r"\frac{3\pi}{4}"),
+            (5 * pi / 6, r"\frac{5\pi}{6}"),
+            (pi, r"\pi"),
+            (7 * pi / 6, r"\frac{7\pi}{6}"),
+            (5 * pi / 4, r"\frac{5\pi}{4}"),
+            (4 * pi / 3, r"\frac{4\pi}{3}"),
+            (3 * pi / 2, r"\frac{3\pi}{2}"),
+            (5 * pi / 3, r"\frac{5\pi}{3}"),
+            (7 * pi / 4, r"\frac{7\pi}{4}"),
+            (11 * pi / 6, r"\frac{11\pi}{6}"),
+        ]
 
+        def safe_simplify(expr):
+            sym = SR(expr)
+            if hasattr(sym, "simplify_full"):
+                return sym.simplify_full()
+            return sym
+
+        def format_pi_numerator(val):
+            sym = safe_simplify(val)
+            if sym == 0:
+                return "0"
+            frac = safe_simplify(sym / pi)
+            try:
+                q = Rational(frac)
+                num = q.numerator()
+                den = q.denominator()
+                sign = "-" if num < 0 else ""
+                abs_num = abs(num)
+                pi_part = r"\pi" if abs_num == 1 else rf"{abs_num}\pi"
+                if den == 1:
+                    return rf"{sign}{pi_part}"
+                return rf"{sign}\frac{{{pi_part}}}{{{den}}}"
+            except TypeError:
+                return latex(sym)
+
+        def format_exact_value(expr):
+            sym = safe_simplify(expr)
+            if sym == 0:
+                return "0"
+
+            # Rationalize denominator if denominator has a square root
+            den = safe_simplify(sym.denominator())
+            if den != 1 and "sqrt" in str(den):
+                # Multiply top and bottom by conjugate/radical factor
+                sym = safe_simplify(sym * den / den)
+                den = safe_simplify(sym.denominator())
+
+            num = safe_simplify(sym.numerator())
+
+            # Handle negative sign cleanly
+            is_neg = False
+            try:
+                if bool(num < 0):
+                    is_neg = True
+                    num = safe_simplify(-num)
+            except TypeError:
+                num_tex_raw = latex(num)
+                if num_tex_raw.startswith("-"):
+                    is_neg = True
+                    num = safe_simplify(-num)
+
+            sign = "-" if is_neg else ""
+
+            # Combine product of rational factor and radical factor into single numerator
+            # e.g., (1/2) * sqrt(3) -> num = sqrt(3)/2 -> numerator sqrt(3), denominator 2
+            num_sub = safe_simplify(num)
+            if num_sub.denominator() != 1:
+                den = safe_simplify(den * num_sub.denominator())
+                num_sub = safe_simplify(num_sub.numerator())
+
+            num_tex = latex(num_sub)
+            den_tex = latex(den)
+
+            # Clean up leading "1" before \sqrt{...} if produced
+            if num_tex.startswith(r"1\sqrt"):
+                num_tex = num_tex[1:]
+            elif num_tex.startswith(r"1 \cdot \sqrt"):
+                num_tex = num_tex.replace(r"1 \cdot ", "", 1)
+
+            if den == 1:
+                return rf"{sign}{num_tex}"
+            return rf"{sign}\frac{{{num_tex}}}{{{den_tex}}}"
+
+        def eval_trig_exact(func_name, angle_rad):
+            s = safe_simplify(sin(angle_rad))
+            c = safe_simplify(cos(angle_rad))
+
+            if func_name == "sin":
+                return True, format_exact_value(s)
+            if func_name == "cos":
+                return True, format_exact_value(c)
+            if func_name == "tan":
+                if c == 0:
+                    return False, None
+                return True, format_exact_value(s / c)
+            if func_name == "cot":
+                if s == 0:
+                    return False, None
+                return True, format_exact_value(c / s)
+            if func_name == "sec":
+                if c == 0:
+                    return False, None
+                return True, format_exact_value(1 / c)
+            if func_name == "csc":
+                if s == 0:
+                    return False, None
+                return True, format_exact_value(1 / s)
+
+        while True:
+            chosen_funcs = [random.choice(trig_funcs) for _ in range(6)]
+            if len(set(chosen_funcs)) >= 3:
+                break
+
+        chosen_degs = [random.choice(deg_angles) for _ in range(3)]
+        chosen_rads = [random.choice(rad_key_angles) for _ in range(3)]
+
+        labels = ["a", "b", "c", "d", "e", "f"]
+        outtro_lines = ["<outtro>"]
+        result_dict = {}
+
+        for i in range(6):
+            label = labels[i]
+            fn = chosen_funcs[i]
+
+            if i < 3:
+                deg_val = chosen_degs[i]
+                rad_val = safe_simplify(SR(deg_val) * pi / SR(180))
+                expr_tex = rf"\{fn}\left({deg_val}^\circ\right)"
+                angle_out_tex = rf"{deg_val}^\circ"
+            else:
+                rad_val, rad_tex = chosen_rads[i - 3]
+                expr_tex = rf"\{fn}\left({rad_tex}\right)"
+                angle_out_tex = format_pi_numerator(rad_val)
+
+            is_defined, ans_tex = eval_trig_exact(fn, rad_val)
+            out_expr_tex = rf"\{fn}\left({angle_out_tex}\right)"
+            result_dict[f"expr_{label}"] = expr_tex
+            if is_defined:
+                outtro_lines.append(
+                    rf"    <p><m>({label})\quad {out_expr_tex} = {ans_tex}</m></p>"
+                )
+            else:
+                outtro_lines.append(
+                    rf"    <p><m>({label})\quad {out_expr_tex}\text{{ is undefined}}</m></p>"
+                )
+
+        outtro_lines.append("</outtro>")
+        result_dict["outtro"] = "\n".join(outtro_lines)
+
+        return result_dict

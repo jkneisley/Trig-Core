@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Core-1-Evaluate Formatting Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .example { margin: 15px 0; padding: 10px; border: 1px solid #ccc; }
+        .problem { font-weight: bold; margin-bottom: 5px; }
+        .answer { color: #0066cc; }
+    </style>
+</head>
+<body>
+    <h1>Core-1-Evaluate: Formatting Examples</h1>
+    
+    <h2>Sample Problems with Stacked Fractions and Square Roots</h2>
+    
+    <div class="example">
+        <div class="problem">Problem: <span class="math">$\csc(120^{\circ})$</span></div>
+        <div class="answer">Answer: <span class="math">$\frac{2\sqrt{3}}{3}$</span></div>
+    </div>
+    
+    <div class="example">
+        <div class="problem">Problem: <span class="math">$\cos\left(\frac{5\pi}{4}\right)$</span></div>
+        <div class="answer">Answer: <span class="math">$-\frac{\sqrt{2}}{2}$</span></div>
+    </div>
+    
+    <div class="example">
+        <div class="problem">Problem: <span class="math">$\tan\left(\frac{7\pi}{6}\right)$</span></div>
+        <div class="answer">Answer: <span class="math">$\frac{\sqrt{3}}{3}$</span></div>
+    </div>
+    
+    <div class="example">
+        <div class="problem">Problem: <span class="math">$\sec\left(\frac{\pi}{4}\right)$</span></div>
+        <div class="answer">Answer: <span class="math">$\sqrt{2}$</span></div>
+    </div>
+    
+    <div class="example">
+        <div class="problem">Problem: <span class="math">$\sin\left(\frac{2\pi}{3}\right)$</span></div>
+        <div class="answer">Answer: <span class="math">$\frac{\sqrt{3}}{2}$</span></div>
+    </div>
+    
+    <h2>Key Fixes Made:</h2>
+    <ul>
+        <li>✅ Fixed answer calculation - now shows <strong>correct</strong> values (e.g., <code>2√3/3</code> instead of <code>√3/3</code>)</li>
+        <li>✅ Expressions now render as <strong>stacked fractions</strong> using <code>\frac{}{}</code></li>
+        <li>✅ Square roots now render properly using <code>\sqrt{}</code> in LaTeX</li>
+        <li>✅ Problem statements with radian angles also show stacked fractions like <code>\frac{7\pi}{6}</code></li>
+        <li>✅ Coefficients in front of square roots are preserved (e.g., <code>2\sqrt{3}</code> not just <code>\sqrt{3}</code>)</li>
+    </ul>
+    
+    <script>
+        // Render all math expressions
+        document.querySelectorAll('.math').forEach((el) => {
+            katex.render(el.textContent, el);
+        });
+    </script>
+</body>
+</html>
