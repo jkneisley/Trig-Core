@@ -23,10 +23,16 @@
             <description>Solve basic trig equations for key angles on the Unit Circle.</description>
         </outcome>-->
         <outcome>
+            <title>Triangle Definitions</title>
+            <slug>Core-3-Triangle</slug>
+            <path>outcomes/Core-3-Triangle</path>
+            <description>Use the triangle definitions of trig functions.</description>
+        </outcome>
+        <!--<outcome>
             <title>Exam-1</title>
             <slug>Exam-1</slug>
             <path>outcomes/Exam-1</path>
             <description>Randomly selects either Core-1 or Core-9.</description>
-        </outcome>
+        </outcome>-->
     </outcomes>
 </bank>

@@ -1,0 +1,8 @@
+<knowl mode="exercise" xmlns="https://spatext.clontz.org" version="0.2">
+    <title>Right Triangle Trigonometry</title>
+    <content>
+        <p>Label a right triangle using standard labeling (where side <m>a</m> is opposite angle <m>A</m>, side <m>b</m> is opposite angle <m>B</m>, and hypotenuse <m>c</m> is opposite right angle <m>C</m>) with {{{given_desc}}}.</p>
+        <p>Find the exact values of <m>\sin A</m>, <m>\cos A</m>, <m>\tan A</m>, <m>\sin B</m>, <m>\cos B</m>, and <m>\tan B</m>. Simplify all radicals and rationalize all denominators.</p>
+    </content>
+    {{{outtro}}}
+</knowl>
