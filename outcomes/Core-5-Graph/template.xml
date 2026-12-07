@@ -1,0 +1,8 @@
+<knowl mode="exercise" xmlns="https://spatext.clontz.org" version="0.2">
+    <title>Graph Basic Trigonometric Functions</title>
+    <content>
+        <p>Sketch the graph of the {{func_name}} function (<m>y = {{func_symbol}}(x)</m>) over one period. Include the five key features of the graph.</p>
+        <p>If you need a coordinate grid to print, you may use <url href="https://docs.google.com/document/d/1wsB5jJouoTgkEDCNUNjtuGA3Y7J3LOgcS7BNouoX9Gs/edit?usp=sharing">this printable graph paper</url>.</p>
+    </content>
+    {{{outtro}}}
+</knowl>

@@ -5,29 +5,29 @@
     <url></url>
     <outcomes>
         <!--<outcome>
-            <title>__Sample Working Multipart Outcome</title>
-            <slug>__Sample</slug>
-            <path>outcomes/__Sample</path>
-            <description> This is a sample outcome that works from another bank.</description>
-        </outcome>-->
-        <!--<outcome>
             <title>Evaluate Trigonometric Functions</title>
             <slug>Core-1-Evaluate</slug>
             <path>outcomes/Core-1-Evaluate</path>
             <description>Evaluate trig functions for key angles on the Unit Circle.</description>
         </outcome>
         <outcome>
+            <title>Triangle Definitions</title>
+            <slug>Core-3-Triangle</slug>
+            <path>outcomes/Core-3-Triangle</path>
+            <description>Use the triangle definitions of trig functions.</description>
+        </outcome>-->
+        <outcome>
+            <title>Graphs</title>
+            <slug>Core-5-Graph</slug>
+            <path>outcomes/Core-5-Graph</path>
+            <description>Graph the wave of interest for the specified function.</description>
+        </outcome>
+        <!--<outcome>
             <title>Solve Basic Trigonometric Equations</title>
             <slug>Core-9-Solve</slug>
             <path>outcomes/Core-9-Solve</path>
             <description>Solve basic trig equations for key angles on the Unit Circle.</description>
         </outcome>-->
-        <outcome>
-            <title>Triangle Definitions</title>
-            <slug>Core-3-Triangle</slug>
-            <path>outcomes/Core-3-Triangle</path>
-            <description>Use the triangle definitions of trig functions.</description>
-        </outcome>
         <!--<outcome>
             <title>Exam-1</title>
             <slug>Exam-1</slug>
