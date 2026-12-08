@@ -1,0 +1,7 @@
+<knowl mode="exercise" xmlns="https://spatext.clontz.org" version="0.2">
+    <title>Coterminal Angles, Quadrants, and Reference Angles</title>
+    <content>
+        <p>An angle <m>\theta</m> has measure <m>{{theta_display}}</m>.</p>
+        <p>Sketch <m>\theta</m> in standard position, find the least positive angle coterminal with <m>\theta</m>, state the quadrant in which <m>\theta</m> terminates, and find the reference angle of <m>\theta</m>.</p>
+    {{{outtro}}}
+</knowl>

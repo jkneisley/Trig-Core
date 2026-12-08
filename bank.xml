@@ -15,12 +15,18 @@
             <slug>Core-3-Triangle</slug>
             <path>outcomes/Core-3-Triangle</path>
             <description>Use the triangle definitions of trig functions.</description>
-        </outcome>-->
+        </outcome>
         <outcome>
             <title>Graphs</title>
             <slug>Core-5-Graph</slug>
             <path>outcomes/Core-5-Graph</path>
             <description>Graph the wave of interest for the specified function.</description>
+        </outcome>-->
+        <outcome>
+            <title>LPCA</title>
+            <slug>Core-7-Coterm-Ref</slug>
+            <path>outcomes/Core-7-Coterm-Ref</path>
+            <description>Angles in standard postition.</description>
         </outcome>
         <!--<outcome>
             <title>Solve Basic Trigonometric Equations</title>
