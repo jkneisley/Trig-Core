@@ -1,0 +1,8 @@
+<knowl mode="exercise" xmlns="https://spatext.clontz.org" version="0.2">
+    <title>Trigonometric Functions of Any Angle</title>
+    <content>
+        <p>The point <m>{{point_tex}}</m> lies on the terminal side of an angle <m>\theta</m> in standard position.</p>
+        <p>Sketch the angle <m>\theta</m> in standard position, and find the exact values of <m>{{trig1}}</m> and <m>{{trig2}}</m>. Simplify all radicals and rationalize all denominators.</p>
+    </content>
+    {{{outtro}}}
+</knowl>
