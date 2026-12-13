@@ -34,7 +34,7 @@ class Generator(BaseGenerator):
 
         quad_roman = {1: "I", 2: "II", 3: "III", 4: "IV"}[quad_num]
 
-        seed_id = getattr(self, "_seed", rng.randint(1000, 9999))
+        seed_id = rng.randint(100000, 999999)
         assets_dir = "assets"
         os.makedirs(assets_dir, exist_ok=True)
         rel_img_path = f"assets/angle_{seed_id}.svg"
