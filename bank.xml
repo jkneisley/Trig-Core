@@ -27,24 +27,30 @@
             <slug>Core-7-Coterm-Ref</slug>
             <path>outcomes/Core-7-Coterm-Ref</path>
             <description>Angles in standard postition.</description>
-        </outcome>-->
+        </outcome>
         <outcome>
             <title>CP-Def</title>
             <slug>Core-8-CP-Def</slug>
             <path>outcomes/Core-8-CP-Def</path>
             <description>Angles in standard postition.</description>
         </outcome>
-        <!--<outcome>
+        <outcome>
             <title>Solve Basic Trigonometric Equations</title>
             <slug>Core-9-Solve</slug>
             <path>outcomes/Core-9-Solve</path>
             <description>Solve basic trig equations for key angles on the Unit Circle.</description>
-        </outcome>-->
-        <!--<outcome>
+        </outcome>
+        <outcome>
             <title>Exam-1</title>
             <slug>Exam-1</slug>
             <path>outcomes/Exam-1</path>
             <description>Randomly selects either Core-1 or Core-9.</description>
         </outcome>-->
+        <outcome>
+            <title>Exam-2</title>
+            <slug>Exam-2</slug>
+            <path>outcomes/Exam-2</path>
+            <description>Randomly selects Core-3, Core-5, Core-7, or Core-8.</description>
+        </outcome>
     </outcomes>
 </bank>
