@@ -39,18 +39,24 @@
             <slug>Core-9-Solve</slug>
             <path>outcomes/Core-9-Solve</path>
             <description>Solve basic trig equations for key angles on the Unit Circle.</description>
-        </outcome>
+        </outcome>-->
         <outcome>
+            <title>Definitions</title>
+            <slug>Core-10-Parts</slug>
+            <path>outcomes/Core-10-Parts</path>
+            <description>Solve basic trig equations for key angles on the Unit Circle.</description>
+        </outcome>
+        <!--<outcome>
             <title>Exam-1</title>
             <slug>Exam-1</slug>
             <path>outcomes/Exam-1</path>
             <description>Randomly selects either Core-1 or Core-9.</description>
-        </outcome>-->
+        </outcome>
         <outcome>
             <title>Exam-2</title>
             <slug>Exam-2</slug>
             <path>outcomes/Exam-2</path>
             <description>Randomly selects Core-3, Core-5, Core-7, or Core-8.</description>
-        </outcome>
+        </outcome>-->
     </outcomes>
 </bank>
