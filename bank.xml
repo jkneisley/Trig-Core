@@ -4,11 +4,17 @@
     <slug>1316-core</slug>
     <url></url>
     <outcomes>
-        <!--<outcome>
+       <!--<outcome>
             <title>Evaluate Trigonometric Functions</title>
             <slug>Core-1-Evaluate</slug>
             <path>outcomes/Core-1-Evaluate</path>
             <description>Evaluate trig functions for key angles on the Unit Circle.</description>
+        </outcome>
+        <outcome>
+            <title>Signs of Trig Functions</title>
+            <slug>Core-2-Signs</slug>
+            <path>outcomes/Core-2-Signs</path>
+            <description>Describe the sign of trig functions.</description>
         </outcome>
         <outcome>
             <title>Triangle Definitions</title>
@@ -17,10 +23,22 @@
             <description>Use the triangle definitions of trig functions.</description>
         </outcome>
         <outcome>
+            <title>Conversions</title>
+            <slug>Core-4-Conversion</slug>
+            <path>outcomes/Core-4-Conversion</path>
+            <description>Convert between radians and degrees.</description>
+        </outcome>
+        <outcome>
             <title>Graphs</title>
             <slug>Core-5-Graph</slug>
             <path>outcomes/Core-5-Graph</path>
             <description>Graph the wave of interest for the specified function.</description>
+        </outcome>
+        <outcome>
+            <title>Identities</title>
+            <slug>Core-6-Identities</slug>
+            <path>outcomes/Core-6-Identities</path>
+            <description>Complete the given fundamental identity.</description>
         </outcome>
         <outcome>
             <title>LPCA</title>
@@ -39,14 +57,14 @@
             <slug>Core-9-Solve</slug>
             <path>outcomes/Core-9-Solve</path>
             <description>Solve basic trig equations for key angles on the Unit Circle.</description>
-        </outcome>-->
+        </outcome>
         <outcome>
             <title>Definitions</title>
             <slug>Core-10-Parts</slug>
             <path>outcomes/Core-10-Parts</path>
             <description>Solve basic trig equations for key angles on the Unit Circle.</description>
         </outcome>
-        <!--<outcome>
+        <outcome>
             <title>Exam-1</title>
             <slug>Exam-1</slug>
             <path>outcomes/Exam-1</path>
@@ -58,5 +76,11 @@
             <path>outcomes/Exam-2</path>
             <description>Randomly selects Core-3, Core-5, Core-7, or Core-8.</description>
         </outcome>-->
+        <outcome>
+            <title>Exam-3</title>
+            <slug>Exam-3</slug>
+            <path>outcomes/Exam-3</path>
+            <description>Randomly selects Core-2, Core-4, Core-6, or Core-10.</description>
+        </outcome>
     </outcomes>
 </bank>
