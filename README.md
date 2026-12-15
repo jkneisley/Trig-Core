@@ -1,5 +1,37 @@
 # Template CheckIt Bank
 
+# ⚠️ Immediate Action Required!
+
+## Chrome Update Compatibility Fix
+
+Chrome's recent updates broke some features in the CheckIt viewer. A fix has been released in checkit-dashboard version 0.2.10 that uses an XSLT polyfill to restore functionality.
+
+**To apply the fix on your local machine:**
+
+1. Ensure your `requirements.txt` file contains:
+   ```
+   checkit-dashboard == 0.2.10
+   ```
+
+2. Install the updated dependencies:
+   ```bash
+   python3 -m pip install -r requirements.txt
+   ```
+   (or `pip install -r requirements.txt` on some systems)
+
+3. Rebuild your bank viewer:
+   ```bash
+   python3 -m checkit viewer
+   ```
+
+4. Push the updated `docs/` directory to GitHub to deploy the fixed viewer.
+
+If you have already-generated seeds, you do **not** need to regenerate them—only the viewer needs to be rebuilt.
+
+Source: https://clontz.org/blog/2026/12/03/checkit-bug/
+
+---
+
 ## Usage
 
 - Click "Use this template" to create a new repository.

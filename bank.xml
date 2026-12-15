@@ -4,7 +4,7 @@
     <slug>1316-core</slug>
     <url></url>
     <outcomes>
-       <!--<outcome>
+       <outcome>
             <title>Evaluate Trigonometric Functions</title>
             <slug>Core-1-Evaluate</slug>
             <path>outcomes/Core-1-Evaluate</path>
@@ -75,7 +75,7 @@
             <slug>Exam-2</slug>
             <path>outcomes/Exam-2</path>
             <description>Randomly selects Core-3, Core-5, Core-7, or Core-8.</description>
-        </outcome>-->
+        </outcome>
         <outcome>
             <title>Exam-3</title>
             <slug>Exam-3</slug>
